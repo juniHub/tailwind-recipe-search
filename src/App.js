@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Axios from 'axios';
-import { v4 as uuidv4 } from 'uuid';
 import Recipe from './components/Recipe';
 import Alert from './components/Alert';
 import logo from './assets/avocado-logo-blue.png'
@@ -22,7 +21,6 @@ function App() {
 
   try {
     const result = await Axios.get(url);
-    console.log(result.data); // remove once it works
 
     if (!result.data.hits || result.data.hits.length === 0) {
       return setAlert('Sorry, no menu with such name. Please try again!');
@@ -52,7 +50,7 @@ function App() {
         <h1 className="font-bold capitalize text-blue-600 text-center text-lg">What would you like for Menu today?</h1>
       </header>
 
-     <main class="container mx-auto px-4 flex-grow">
+     <main className="container mx-auto px-4 flex-grow">
       <form className="flex flex-col items-center justify-center gap-4 p-4 md:p-8" onSubmit={onSubmit} style={{ marginBottom: '2rem' }}>
        
         <input
@@ -72,10 +70,10 @@ function App() {
       
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         
-        {recipes !== [] &&
+        {recipes.length > 0 &&
             recipes.map( ( recipe ) =>
             
-                <Recipe key={ uuidv4() } recipe={ recipe } />
+                <Recipe key={ recipe.recipe.uri } recipe={ recipe } />
               ) }
      
    

@@ -1,12 +1,11 @@
 import React from 'react';
-import { v4 as uuidv4 } from 'uuid';
 
 const RecipeDetails = ({ ingredients }) => {
-  return ingredients.map((ingredient) => {
+  return ingredients.map((ingredient, i) => {
     return (
-      <ul key={uuidv4()}>
+      <ul key={`${ingredient.text}-${i}`}>
         <li className="capitalize text-blue-500 text-center">{ingredient.text}</li>
-        <li className="capitalize text-yellow-600 text-center">Weight - {ingredient.weight}</li>
+        <li className="capitalize text-yellow-600 text-center">Weight - {Math.round(ingredient.weight)} g</li>
       </ul>
     );
   });
